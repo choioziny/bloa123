@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Newsreader", serif;
+  --font-body: "Manrope", sans-serif;
+  --font-logo: "Libre Baskerville", serif;
+
+  --color-primary: #8a4d4e;
+  --color-on-primary: #ffffff;
+  --color-background: #fdf9f6;
+  --color-on-surface: #1c1b1a;
+  --color-on-surface-variant: #504444;
+  --color-surface-container: #f1edea;
+  --color-surface-container-low: #f7f3f0;
+  --color-surface-container-lowest: #ffffff;
+  --color-outline: #827473;
+  --color-outline-variant: #d4c2c2;
+  --color-secondary: #596152;
+  --color-secondary-container: #dde5d2;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body;
+  }
+}
+
+.glass-nav {
+  background: rgba(253, 249, 246, 0.8);
+  backdrop-filter: blur(20px);
+}
+
+.hero-gradient {
+  background: linear-gradient(rgba(28, 27, 26, 0.1) 0%, rgba(28, 27, 26, 0.4) 100%);
+}
+
+.text-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
