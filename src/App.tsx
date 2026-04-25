@@ -18,7 +18,9 @@ import {
   Instagram,
   Pin,
   MessageCircle,
-  Flower
+  Flower,
+  ChevronUp,
+  ChevronDown
 } from "lucide-react";
 
 const Navbar = () => (
@@ -28,7 +30,7 @@ const Navbar = () => (
         <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center border border-primary/20 shadow-sm group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
           <Flower className="w-5 h-5 transition-transform group-hover:scale-110" strokeWidth={1.5} />
         </div>
-        <h1 className="text-2xl font-bold tracking-tight text-on-surface font-logo">Bloa</h1>
+        <h1 className="text-2xl tracking-tighter text-on-surface font-logo font-normal">Bloa</h1>
       </div>
       <nav className="hidden md:flex items-center gap-10">
         {["블로아", "주문", "클래스", "갤러리", "문의"].map((item) => (
@@ -53,7 +55,7 @@ const Hero = () => (
     <div className="absolute inset-0 z-0">
       <img
         className="w-full h-full object-cover"
-        src="https://lh3.googleusercontent.com/aida-public/AB6AXuApAb7_E6E0HRv0dkZumjB7dU1pxPk1XaaIZcvMOi1Qx33utTlL5uikgFR7jxHkuW5skGGQ0YwkIyDSPgZcT2vcef5xEd30H4T9MgRddszoRvv5aF9g8jV0vR7d_UzAmNwMSsVznLXucn2x1DvqfrpuztqOICn7Hdry6ple6gAY_swvR0ktP6Mb7ohj0HiK7kUc-mCK2VX-ev6phQvqoarql_Q0R1gRsHHkIa3H_To4nficn1qGkW0Wz47C0zy_EyRupKrLIXFPiaVM"
+        src="https://cdn.midjourney.com/7470eab5-e0b5-4a88-841f-7fd7d539fda5/0_3.png"
         alt="Elegant minimalist flower arrangement"
         referrerPolicy="no-referrer"
       />
@@ -65,17 +67,15 @@ const Hero = () => (
       transition={{ duration: 1, ease: "easeOut" }}
       className="relative z-10 text-center text-white px-4 max-w-3xl"
     >
-      <h1 className="text-7xl md:text-9xl font-logo italic mb-4">Bloa</h1>
-      <p className="text-lg md:text-2xl font-light tracking-wide mb-8">
-        당신의 하루를 더 특별하게 만드는 플라워 디자인
+      <h1 className="text-5xl md:text-7xl font-logo font-light tracking-tight mb-10">Bloa</h1>
+      <p className="text-base md:text-xl font-medium mb-12 leading-relaxed tracking-tight drop-shadow-md">
+        일상 속 작은 감동을 전하는<br />
+        프리미엄 플라워 스튜디오
       </p>
       <button className="bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-on-surface transition-all">
         꽃 주문하기
       </button>
     </motion.div>
-    <div className="absolute bottom-10 left-10 hidden lg:block">
-      <p className="text-vertical text-white/60 text-xs tracking-widest uppercase">Est. 2026 Seoul, Korea</p>
-    </div>
   </section>
 );
 
@@ -89,10 +89,10 @@ const Philosophy = () => (
         transition={{ duration: 0.8 }}
         className="space-y-8"
       >
-        <h2 className="text-4xl md:text-5xl font-headline leading-tight">
+        <h2 className="text-4xl md:text-5xl font-body font-semibold leading-tight tracking-tight">
           당신의 마음을 <br />
           가장 아름답게 <br />
-          <i className="italic">표현하는 방법</i>
+          표현하는 방법
         </h2>
         <p className="text-on-surface-variant text-lg leading-relaxed max-w-md">
           기념일, 선물, 그리고 평범한 하루까지<br />
@@ -123,8 +123,8 @@ const Philosophy = () => (
         >
           <img
             className="w-full h-full object-cover"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8dRXmA3ejGj_OXOm3YPsccxHzN9NyBdlL7e4Kwfexlbd9A-bFWAB9Ezfqi-T-JBjGT3crffV3H7TzAVTAvS7I1Ir5jqEUerKHMm4YhnXqcaL0wH7XOWHZ3XON7T13Hf5io0XKYBjsArFycJaC-ZPuxEhmOtHuhYKG-MyWUVl008dO2gl3jWq2mu77s-OKq0o0QDj4dt2XlWiXByS1keHhag5GWhMdpSf6N1TrIR9aGxC5iiaoYQWCTuu0e1eYhHw7q0R80hJTFYFY"
-            alt="White tulip in a glass vase"
+            src="https://cdn.midjourney.com/c03de446-0ce4-4d7b-8712-0d8f4c5eefc1/0_1.png"
+            alt="Beautiful flower bouquet"
             referrerPolicy="no-referrer"
           />
         </motion.div>
@@ -264,7 +264,7 @@ const Testimonials = () => (
             <div className="flex gap-1 text-primary">
               {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" />)}
             </div>
-            <p className="text-on-surface-variant italic font-headline text-xl">"{rev.quote}"</p>
+            <p className="text-on-surface-variant font-headline text-lg">"{rev.quote}"</p>
             <div className="flex items-center gap-4 pt-4">
               <div className="w-12 h-12 rounded-full overflow-hidden">
                 <img className="w-full h-full object-cover" src={rev.img} alt={rev.name} referrerPolicy="no-referrer" />
@@ -285,54 +285,38 @@ const Gallery = () => (
   <section className="py-24 px-6 bg-surface-container-lowest" id="gallery">
     <div className="max-w-7xl mx-auto">
       <div className="text-center mb-16">
-        <h2 className="text-5xl font-headline italic">Gallery</h2>
+        <h2 className="text-5xl font-logo font-normal tracking-tight">Gallery</h2>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:auto-rows-[300px]">
-        <div className="md:col-span-2 md:row-span-2 rounded-xl overflow-hidden group">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="overflow-hidden group aspect-square">
           <img
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            src="https://images.unsplash.com/photo-1568161300532-8d90fa3e56f7?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            src="https://cdn.midjourney.com/1e98e63f-dd39-4bf6-ae62-2a122173884a/0_1.png"
             alt="Flower bouquets"
             referrerPolicy="no-referrer"
           />
         </div>
-        <div className="rounded-xl overflow-hidden group">
+        <div className="overflow-hidden group aspect-square">
           <img
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            src="https://images.unsplash.com/photo-1518105570919-e342af1a8275?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            alt="Pink rose"
+            src="https://cdn.midjourney.com/f2f82c81-7c24-444e-8041-0ba9d5bd05bf/0_2.png"
+            alt="Beautiful pink floral arrangement"
             referrerPolicy="no-referrer"
           />
         </div>
-        <div className="rounded-xl overflow-hidden group">
+        <div className="overflow-hidden group aspect-square">
           <img
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            src="https://images.unsplash.com/photo-1614791199038-6869a104fe5f?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            alt="White flower arrangement"
+            src="https://cdn.midjourney.com/c03de446-0ce4-4d7b-8712-0d8f4c5eefc1/0_0.png"
+            alt="Exquisite floral bouquet"
             referrerPolicy="no-referrer"
           />
         </div>
-        <div className="md:row-span-2 rounded-xl overflow-hidden group">
+        <div className="overflow-hidden group aspect-square">
           <img
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            src="https://images.unsplash.com/photo-1495559493698-ae68846c94e8?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            alt="Floral installation"
-            referrerPolicy="no-referrer"
-          />
-        </div>
-        <div className="md:row-span-2 rounded-xl overflow-hidden group">
-          <img
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            src="https://images.unsplash.com/photo-1533038590840-1cde6e668a91?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            alt="Dried flowers"
-            referrerPolicy="no-referrer"
-          />
-        </div>
-        <div className="md:col-span-2 rounded-xl overflow-hidden group">
-          <img
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            src="https://images.unsplash.com/photo-1555089548-88459e991a93?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-            alt="Protea bouquet"
+            src="https://cdn.midjourney.com/c03de446-0ce4-4d7b-8712-0d8f4c5eefc1/0_2.png"
+            alt="Lavender arrangement"
             referrerPolicy="no-referrer"
           />
         </div>
@@ -403,14 +387,21 @@ const Contact = () => (
           className="w-full aspect-video rounded-xl bg-surface-container-highest overflow-hidden relative shadow-inner block group"
         >
           <img
-            className="w-full h-full object-cover opacity-50 transition-opacity group-hover:opacity-70"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz1UwDYDrml5-lFh3Lym3GcHSKIQEiPWCt0RRlLTEMXxr9hW5u7mvJaW9sC-ulDuaaSftjel1Dj0xUSy4s2l0Oh9yxp-8LnWIyok2hMx2awqbvCOBT9K93zSe_zEjIO8L3PmDZpWKlxbIlZWcmZSVr-Ah3Vy7ze_rDq-jlXfSnyr9rZCbcdaWoVuo2xfzcqs1sS5WQ0eH-ZbmqrQL9EqKwQiCNmH1JoEUHpQnEsBFcpYJJ5SNgqsXfJl-CYnXffUEx6sHOYgAcW0qa"
-            alt="Map graphic"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            src="https://postfiles.pstatic.net/MjAyNjA0MjVfMjI1/MDAxNzc3MTAyOTkwOTg0.zqVtMlehart60N_pb6ttffr_1np3Uw5vPQb_oWIWFHIg.h2l_f0U3xs9_nnNySo573JKg3sBbVq_N_ppz50fblJ4g.PNG/Gemini_Generated_Image_337xr9337xr9337x.png?type=w966"
+            alt="Bloa Atelier Interior"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <MapPin className="text-primary w-12 h-12 fill-primary/20 transform group-hover:scale-110 transition-transform" />
-            <span className="bg-background px-4 py-2 rounded-full shadow-lg text-sm font-bold mt-2">Bloa Atelier</span>
+          <div className="absolute inset-0 bg-black/5 transition-colors group-hover:bg-black/20 flex flex-col items-start justify-end p-8">
+            <div className="bg-white/95 backdrop-blur-sm px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform transition-all duration-500 group-hover:-translate-y-2">
+              <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-outline">Atelier</span>
+                <span className="text-sm font-bold text-on-surface">공간 둘러보기</span>
+              </div>
+            </div>
           </div>
         </a>
         <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
@@ -447,7 +438,7 @@ const Footer = () => (
         <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center border border-primary/20 shadow-sm">
           <Flower className="w-4 h-4 text-primary" strokeWidth={1.5} />
         </div>
-        <h2 className="text-xl font-bold tracking-tight text-on-surface font-logo">Bloa</h2>
+        <h2 className="text-xl tracking-tighter text-on-surface font-logo font-normal">Bloa</h2>
       </div>
       <p className="text-sm text-outline">© 2026 Bloa Floral Atelier. All rights reserved.</p>
       <div className="flex gap-8 text-xs uppercase tracking-widest font-bold">
@@ -458,10 +449,35 @@ const Footer = () => (
   </footer>
 );
 
+const ScrollNav = () => {
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const scrollToBottom = () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+
+  return (
+    <div className="fixed right-6 bottom-10 z-[60] flex flex-col gap-2">
+      <button
+        onClick={scrollToTop}
+        className="w-10 h-10 rounded-full bg-white/80 backdrop-blur-md border border-outline-variant/30 flex items-center justify-center text-on-surface shadow-lg hover:bg-primary hover:text-on-primary transition-all duration-300 group"
+        aria-label="Scroll to top"
+      >
+        <ChevronUp className="w-5 h-5 transition-transform group-hover:-translate-y-1" />
+      </button>
+      <button
+        onClick={scrollToBottom}
+        className="w-10 h-10 rounded-full bg-white/80 backdrop-blur-md border border-outline-variant/30 flex items-center justify-center text-on-surface shadow-lg hover:bg-primary hover:text-on-primary transition-all duration-300 group"
+        aria-label="Scroll to bottom"
+      >
+        <ChevronDown className="w-5 h-5 transition-transform group-hover:translate-y-1" />
+      </button>
+    </div>
+  );
+};
+
 export default function App() {
   return (
     <div className="min-h-screen">
       <Navbar />
+      <ScrollNav />
       <main>
         <Hero />
         <Philosophy />
